@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MUNDO GAMING 3077 // Tienda Digital Cyberpunk</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Efecto Scanlines Cyberpunk -->
+    <div class="scanlines"></div>
+
+    <!-- Barra de Navegación -->
+    <header class="cyber-header">
+        <div class="header-container">
+            <div class="logo-box" onclick="navigateTo('inicio')">
+                <span class="cyber-tag">SYS.3077</span>
+                <h1 class="glitch-logo" data-text="MUNDO GAMING">MUNDO GAMING</h1>
+            </div>
+
+            <nav class="cyber-nav">
+                <button class="nav-btn active" data-section="inicio" onclick="navigateTo('inicio')">INICIO</button>
+                <button class="nav-btn" data-section="catalogo" onclick="navigateTo('catalogo')">CATÁLOGO (100)</button>
+                <button class="nav-btn" data-section="ofertas" onclick="navigateTo('ofertas')">OFERTAS FLASH</button>
+                <button class="nav-btn" data-section="soporte" onclick="navigateTo('soporte')">SOPORTE & REEMBOLSOS</button>
+            </nav>
+
+            <div class="header-actions">
+                <button id="auth-btn" class="cyber-btn-outline" onclick="openAuthModal()">
+                    <span id="user-display-name">ACCEDER / CREAR CUENTA</span>
+                </button>
+                <button id="library-btn" class="cyber-btn-outline hidden" onclick="openLibraryModal()">
+                    MIS JUEGOS (<span id="library-count">0</span>)
+                </button>
+                <button class="cart-trigger" onclick="toggleCart()">
+                    <span class="cart-icon">🛒</span>
+                    <span class="cart-text">CARRITO</span>
+                    <span id="cart-badge" class="cart-badge">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main id="app-content">
+        <!-- SECCIÓN: INICIO -->
+        <section id="sec-inicio" class="page-section active">
+            <div class="hero-banner">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <div class="cyber-badge">RED NEURONAL ACTIVA // COLOMBIA COP</div>
+                    <h2 class="hero-title">EXPLORA EL FUTURO DEL <span class="neon-cyan">GAMING DIGITAL</span></h2>
+                    <p class="hero-subtitle">100 títulos de élite para PC, PS5 y Xbox Series X|S. Entrega instantánea de claves digitales, pagos locales 100% seguros (Nequi, PSE, Tarjetas, Efecty) y garantía total de reembolso.</p>
+                    <div class="hero-cta-group">
+                        <button class="cyber-btn-primary" onclick="navigateTo('catalogo')">EXPLORAR LOS 100 JUEGOS</button>
+                        <button class="cyber-btn-secondary" onclick="navigateTo('ofertas')">VER OFERTAS HASTA -70%</button>
+                    </div>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <span class="stat-num neon-yellow">100</span>
+                        <span class="stat-label">TÍTULOS VERIFICADOS</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-num neon-cyan">12</span>
+                        <span class="stat-label">GÉNEROS ÉPICOS</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-num neon-pink">100%</span>
+                        <span class="stat-label">GARANTÍA DE REEMBOLSO</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categorías Rápidas -->
+            <div class="container section-block">
+                <div class="section-header">
+                    <h3 class="section-title">// ACCESO RÁPIDO POR GÉNERO</h3>
+                    <span class="section-line"></span>
+                </div>
+                <div class="genre-grid-home" id="home-genres"></div>
+            </div>
+
+            <!-- Destacados en Inicio -->
+            <div class="container section-block">
+                <div class="section-header">
+                    <h3 class="section-title">// SELECCIÓN NEURAL DESTACADA</h3>
+                    <button class="link-btn" onclick="navigateTo('catalogo')">VER TODOS LOS 100 →</button>
+                </div>
+                <div class="games-grid" id="featured-games-grid"></div>
+            </div>
+
+            <!-- Banner Garantía y Soporte Rápido -->
+            <div class="container section-block">
+                <div class="support-banner-card">
+                    <div class="sb-info">
+                        <span class="cyber-tag-pink">PROTECCIÓN AL COMPRADOR</span>
+                        <h3>¿TUVISTE UN ERROR DE PAGO O EL JUEGO NO APARECE EN TU CUENTA?</h3>
+                        <p>En <strong>Mundo Gaming 3077</strong> tu dinero está blindado. Si ocurre algún fallo en la pasarela o la clave no se activa, tramitamos la devolución íntegra de tu dinero o reasignación inmediata.</p>
+                    </div>
+                    <div class="sb-contacts">
+                        <div class="contact-pill">
+                            <span>📞 WhatsApp / Línea Directa:</span>
+                            <strong>+57 311 471 3702</strong>
+                        </div>
+                        <div class="contact-pill">
+                            <span>✉️ Correo de Soporte y Reembolsos:</span>
+                            <strong>mundogaming307719@gmail.com</strong>
+                        </div>
+                        <button class="cyber-btn-primary" onclick="navigateTo('soporte')">SOLICITAR SOPORTE / DEVOLUCIÓN</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: CATÁLOGO COMPLETO (100 JUEGOS) -->
+        <section id="sec-catalogo" class="page-section">
+            <div class="container">
+                <div class="catalog-top-bar">
+                    <div>
+                        <span class="cyber-tag">BASE DE DATOS COMPLETA</span>
+                        <h2 class="section-title-lg">CATÁLOGO <span class="neon-cyan">100 JUEGOS</span></h2>
+                    </div>
+                    <div class="results-counter">
+                        Mostrando <strong id="visible-count" class="neon-yellow">100</strong> de 100 juegos
+                    </div>
+                </div>
+
+                <!-- Filtros Avanzados -->
+                <div class="filters-panel">
+                    <div class="search-box">
+                        <input type="text" id="search-input" placeholder="Buscar por nombre o descripción del juego..." oninput="applyFilters()">
+                    </div>
+
+                    <div class="filter-controls">
+                        <select id="genre-filter" onchange="applyFilters()">
+                            <option value="ALL">Todos los Géneros (12)</option>
+                            <option value="Acción">Acción</option>
+                            <option value="Aventura">Aventura</option>
+                            <option value="Fantasía">Fantasía</option>
+                            <option value="Soulslike">Soulslike</option>
+                            <option value="Metroidvania">Metroidvania</option>
+                            <option value="Mundo Abierto">Mundo Abierto</option>
+                            <option value="Carreras">Carreras</option>
+                            <option value="Anime">Anime</option>
+                            <option value="Terror">Terror</option>
+                            <option value="Tercera Persona">Tercera Persona</option>
+                            <option value="Lucha">Lucha</option>
+                        </select>
+
+                        <select id="platform-filter" onchange="applyFilters()">
+                            <option value="ALL">Todas las Plataformas</option>
+                            <option value="PC">PC (Steam / Epic)</option>
+                            <option value="PS5">PlayStation 5</option>
+                            <option value="Xbox">Xbox Series X|S</option>
+                        </select>
+
+                        <select id="sort-filter" onchange="applyFilters()">
+                            <option value="default">Orden: Destacados</option>
+                            <option value="price-asc">Precio: Menor a Mayor (COP)</option>
+                            <option value="price-desc">Precio: Mayor a Menor (COP)</option>
+                            <option value="name-asc">Nombre: A - Z</option>
+                        </select>
+
+                        <button class="cyber-btn-outline small" onclick="resetFilters()">LIMPIAR FILTROS</button>
+                    </div>
+                </div>
+
+                <!-- Grilla de 100 Juegos -->
+                <div class="games-grid" id="catalog-games-grid"></div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: OFERTAS -->
+        <section id="sec-ofertas" class="page-section">
+            <div class="container">
+                <div class="offers-hero">
+                    <span class="cyber-tag-pink">PROTOCOLO DE DESCUENTO ACTIVO</span>
+                    <h2 class="section-title-lg">OFERTAS <span class="neon-pink">CYBER-FLASH</span></h2>
+                    <p>Descuentos exclusivos en pesos colombianos (COP) para PC, PS5 y Xbox. ¡Aprovecha antes de que se reinicie el servidor!</p>
+                </div>
+                <div class="games-grid" id="offers-games-grid"></div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: SOPORTE Y DEVOLUCIONES -->
+        <section id="sec-soporte" class="page-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title-lg">// CENTRO DE SOPORTE Y <span class="neon-cyan">GARANTÍA DE REEMBOLSO</span></h2>
+                </div>
+
+                <div class="support-layout">
+                    <div class="support-info-panel">
+                        <h3>CANALES OFICIALES DE ATENCIÓN</h3>
+                        <p>Si realizaste un pago y ocurrió algún error de transacción, cobro duplicado o el juego no aparece reflejado en tu biblioteca de cuenta, contáctanos de inmediato para reembolsar el 100% de tu dinero o activar tu licencia manualmente.</p>
+
+                        <div class="contact-card-box">
+                            <div class="c-item">
+                                <span class="c-icon">📱</span>
+                                <div>
+                                    <label>TELÉFONO / WHATSAPP SOPORTE 24/7</label>
+                                    <a href="https://wa.me/573114713702" target="_blank" class="neon-cyan">+57 311 471 3702</a>
+                                </div>
+                            </div>
+                            <div class="c-item">
+                                <span class="c-icon">📧</span>
+                                <div>
+                                    <label>CORREO ELECTRÓNICO OFICIAL Y REEMBOLSOS</label>
+                                    <a href="mailto:mundogaming307719@gmail.com" class="neon-yellow">mundogaming307719@gmail.com</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="refund-policy-box">
+                            <h4>PROTOCOLO DE DEVOLUCIÓN DE DINERO:</h4>
+                            <ul>
+                                <li>✔ <strong>Error de Pasarela:</strong> Si se debitó de Nequi, PSE o tarjeta y no se generó orden, devolución en menos de 24 horas hábiles.</li>
+                                <li>✔ <strong>Juego No Visible en Cuenta:</strong> Verificación inmediata por ID de usuario y envío de código/activación directa o reembolso total.</li>
+                                <li>✔ <strong>Soporte Humano Directo:</strong> Atención personalizada al <strong>3114713702</strong> o vía correo a <strong>mundogaming307719@gmail.com</strong>.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="support-form-panel">
+                        <h3>TICKET DE REEMBOLSO O FALLO DE ACTIVACIÓN</h3>
+                        <form id="support-form" onsubmit="submitSupportTicket(event)">
+                            <div class="form-group">
+                                <label>Nombre Completo</label>
+                                <input type="text" id="sup-name" required placeholder="Ej: Camilo Barrera">
+                            </div>
+                            <div class="form-group">
+                                <label>Correo de tu Cuenta</label>
+                                <input type="email" id="sup-email" required placeholder="tu-correo@ejemplo.com">
+                            </div>
+                            <div class="form-group">
+                                <label>Número de Contacto / WhatsApp</label>
+                                <input type="tel" id="sup-phone" required placeholder="Ej: 3114713702">
+                            </div>
+                            <div class="form-group">
+                                <label>Motivo del Reporte</label>
+                                <select id="sup-reason" required>
+                                    <option value="error_pago">Error de pago (Se descontó el dinero y falló)</option>
+                                    <option value="no_aparece">El juego no aparece en mi cuenta tras pagar</option>
+                                    <option value="reembolso">Solicitar devolución de dinero</option>
+                                    <option value="otro">Otra consulta técnica</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Método de Pago Usado y Detalles del Pedido</label>
+                                <textarea id="sup-details" rows="4" required placeholder="Indica el juego, método de pago (Nequi, PSE, Tarjeta, etc.) y referencia si la tienes..."></textarea>
+                            </div>
+                            <button type="submit" class="cyber-btn-primary full-width">ENVIAR REPORTE A SOPORTE</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="cyber-footer">
+        <div class="container footer-grid">
+            <div>
+                <h4 class="neon-cyan">MUNDO GAMING 3077</h4>
+                <p>Tu plataforma definitiva de videojuegos digitales para PC, PS5 y Xbox en Colombia.</p>
+            </div>
+            <div>
+                <h4>SOPORTE & GARANTÍA</h4>
+                <p>📞 Tel / WhatsApp: <strong class="neon-yellow">3114713702</strong></p>
+                <p>✉️ Correo: <strong class="neon-cyan">mundogaming307719@gmail.com</strong></p>
+                <p class="small-note">Reembolso garantizado ante errores de pago o fallos de entrega en cuenta.</p>
+            </div>
+            <div>
+                <h4>MÉTODOS DE PAGO ACEPTADOS</h4>
+                <div class="payment-badges">
+                    <span>NEQUI</span>
+                    <span>DAVIPLATA</span>
+                    <span>PSE</span>
+                    <span>VISA / MASTERCARD</span>
+                    <span>EFECTY</span>
+                    <span>CRIPTO USDT</span>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 MUNDO GAMING 3077 // TODOS LOS DERECHOS RESERVADOS // PRECIOS EN PESOS COLOMBIANOS (COP)</p>
+        </div>
+    </footer>
+
+    <!-- PANEL LATERAL DEL CARRITO -->
+    <div id="cart-drawer" class="cart-drawer">
+        <div class="cart-header">
+            <h3>// CARRITO NEURAL</h3>
+            <button class="close-btn" onclick="toggleCart()">✕</button>
+        </div>
+        <div id="cart-items-container" class="cart-items">
+            <!-- Items dinámicos -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total-row">
+                <span>TOTAL A PAGAR (COP):</span>
+                <strong id="cart-total-price" class="neon-yellow">$0 COP</strong>
+            </div>
+            <button class="cyber-btn-primary full-width" onclick="openCheckoutModal()">PROCEDER AL PAGO</button>
+        </div>
+    </div>
+    <div id="cart-backdrop" class="backdrop" onclick="toggleCart()"></div>
+
+    <!-- MODAL DETALLES DEL JUEGO -->
+    <div id="game-modal" class="cyber-modal">
+        <div class="modal-box game-detail-box">
+            <button class="close-btn modal-close" onclick="closeModal('game-modal')">✕</button>
+            <div id="game-modal-body"></div>
+        </div>
+    </div>
+
+    <!-- MODAL INICIAR SESIÓN / CREAR CUENTA -->
+    <div id="auth-modal" class="cyber-modal">
+        <div class="modal-box auth-box">
+            <button class="close-btn modal-close" onclick="closeModal('auth-modal')">✕</button>
+            <div class="auth-tabs">
+                <button id="tab-login" class="auth-tab active" onclick="switchAuthTab('login')">INICIAR SESIÓN</button>
+                <button id="tab-register" class="auth-tab" onclick="switchAuthTab('register')">CREAR CUENTA</button>
+            </div>
+
+            <!-- Formulario Login -->
+            <form id="login-form" onsubmit="handleLogin(event)">
+                <h3 class="neon-cyan">ACCESO AL SISTEMA</h3>
+                <div class="form-group">
+                    <label>Correo Electrónico</label>
+                    <input type="email" id="login-email" required placeholder="usuario@correo.com">
+                </div>
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="password" id="login-password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="cyber-btn-primary full-width">CONECTAR CUENTA</button>
+            </form>
+
+            <!-- Formulario Registro -->
+            <form id="register-form" class="hidden" onsubmit="handleRegister(event)">
+                <h3 class="neon-pink">NUEVA IDENTIDAD GAMER</h3>
+                <div class="form-group">
+                    <label>GamerTag / Nombre</label>
+                    <input type="text" id="reg-name" required placeholder="Ej: CyberHunter">
+                </div>
+                <div class="form-group">
+                    <label>Correo Electrónico</label>
+                    <input type="email" id="reg-email" required placeholder="usuario@correo.com">
+                </div>
+                <div class="form-group">
+                    <label>Teléfono (Para notificaciones y soporte)</label>
+                    <input type="tel" id="reg-phone" required placeholder="3114713702">
+                </div>
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="password" id="reg-password" required placeholder="Mínimo 6 caracteres">
+                </div>
+                <button type="submit" class="cyber-btn-primary full-width">REGISTRAR CUENTA</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL PASARELA DE PAGO -->
+    <div id="checkout-modal" class="cyber-modal">
+        <div class="modal-box checkout-box">
+            <button class="close-btn modal-close" onclick="closeModal('checkout-modal')">✕</button>
+            <span class="cyber-tag">PASARELA ENCRIPTADA COP</span>
+            <h3 class="neon-cyan">FINALIZAR COMPRA DIGITAL</h3>
+            
+            <div class="checkout-summary">
+                <p>Usuario: <strong id="checkout-user-label" class="neon-yellow">Invitado</strong></p>
+                <p>Juegos en orden: <strong id="checkout-items-count">0</strong></p>
+                <p class="checkout-total">Total: <strong id="checkout-total-label" class="neon-pink">$0 COP</strong></p>
+            </div>
+
+            <form id="payment-form" onsubmit="processPayment(event)">
+                <label class="pay-section-label">SELECCIONA TU MÉTODO DE PAGO:</label>
+                <div class="payment-methods-grid">
+                    <label class="pay-option">
+                        <input type="radio" name="payMethod" value="Nequi" checked onchange="updatePaymentFields()">
+                        <span>📱 Nequi</span>
+                    </label>
+                    <label class="pay-option">
+                        <input type="radio" name="payMethod" value="DaviPlata" onchange="updatePaymentFields()">
+                        <span>📲 DaviPlata</span>
+                    </label>
+                    <label class="pay-option">
+                        <input type="radio" name="payMethod" value="PSE" onchange="updatePaymentFields()">
+                        <span>🏦 PSE (Bancos Colombia)</span>
+                    </label>
+                    <label class="pay-option">
+                        <input type="radio" name="payMethod" value="Tarjeta Crédito / Débito" onchange="updatePaymentFields()">
+                        <span>💳 Tarjeta Crédito/Débito</span>
+                    </label>
+                    <label class="pay-option">
+                        <input type="radio" name="payMethod" value="Efecty" onchange="updatePaymentFields()">
+                        <span>💵 Efecty (Efectivo)</span>
+                    </label>
+                    <label class="pay-option">
+                        <input type="radio" name="payMethod" value="Cripto USDT" onchange="updatePaymentFields()">
+                        <span>🪙 Cripto (USDT TRC20)</span>
+                    </label>
+                </div>
+
+                <div id="dynamic-payment-fields" class="dynamic-pay-box">
+                    <div class="form-group">
+                        <label>Número de Celular Nequi</label>
+                        <input type="tel" id="pay-detail-input" required placeholder="Ej: 3114713702">
+                    </div>
+                </div>
+
+                <div class="checkout-guarantee">
+                    <small>🛡️ <strong>Garantía Mundo Gaming:</strong> Si ocurre un error de pago o el juego no aparece en tu cuenta, contáctanos al <strong>3114713702</strong> o <strong>mundogaming307719@gmail.com</strong> para devolución inmediata.</small>
+                </div>
+
+                <button type="submit" class="cyber-btn-primary full-width">CONFIRMAR Y PAGAR AHORA</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL BIBLIOTECA DE USUARIO ("MIS JUEGOS") -->
+    <div id="library-modal" class="cyber-modal">
+        <div class="modal-box library-box">
+            <button class="close-btn modal-close" onclick="closeModal('library-modal')">✕</button>
+            <div class="lib-header">
+                <div>
+                    <span class="cyber-tag">CUENTA ACTIVA</span>
+                    <h3 class="neon-cyan">MIS JUEGOS ADQUIRIDOS</h3>
+                </div>
+                <button class="cyber-btn-outline small" onclick="logoutUser()">CERRAR SESIÓN</button>
+            </div>
+            <p class="lib-sub">Si algún juego comprado no aparece aquí o hubo un error en tu pago, reporta inmediatamente al <strong>3114713702</strong> o <strong>mundogaming307719@gmail.com</strong>.</p>
+            <div id="user-library-list" class="library-grid"></div>
+        </div>
+    </div>
+
+    <!-- NOTIFICACIÓN TOAST -->
+    <div id="cyber-toast" class="cyber-toast"></div>
+
+    <script src="javascript.js"></script>
+</body>
+</html>
